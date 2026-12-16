@@ -1,0 +1,20 @@
+ * Thread Memory
+
+In Java, thread memory is split into private per-thread memory (the JVM Stack) and shared memory (the Heap)
+
+1. Private Per-Thread Memory
+
+Each thread gets its own isolated memory regions that no other thread can access directly.
+• JVM Stack. Stores stack frames for every method the thread calls.
+  Each frame holds local primitive variables (like int, boolean), partial results,
+  and references (pointers) to objects in the heap.
+  When a method finishes, its frame is automatically popped and cleared.
+• Program Counter (PC) Register. Keeps track of the exact bytecode instruction the thread is currently executing.
+• Native Method Stack. Stores state and data when the thread calls native code written in languages like C or C++.
+
+2. Shared Memory (Accessed by All Threads)
+
+• Heap Memory. All actual Java objects (created with new) and arrays live here.
+  Because every thread shares the heap, multiple threads can read and modify the same object simultaneously.
+  (This requires synchronization tools like synchronized or volatile to prevent data corruption).
+• Method Area (Metaspace). Stores class-level data, compiled bytecode, and static variables shared across all threads.

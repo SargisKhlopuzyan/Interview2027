@@ -1,0 +1,5 @@
+ * Handler
+ 
+We can not directly add a task to the queue of a Looper.
+Instead, we should use an instance of a Handler to do the trick.
+In other words, we use a Handler to add a task to the queue of a Looper.

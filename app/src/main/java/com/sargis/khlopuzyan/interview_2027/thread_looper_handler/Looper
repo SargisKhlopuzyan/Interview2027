@@ -1,0 +1,6 @@
+ * Looper
+
+Looper class does two things:
+1 - It converts an ordinary thread (which is destroyed when its run method is finished)
+    to a thread that can stay alive as long as the Android app is alive.
+2 - It has a queue of tasks to execute.
